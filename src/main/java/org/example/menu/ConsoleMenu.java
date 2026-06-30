@@ -50,6 +50,11 @@ public class ConsoleMenu {
     private void addItem(){
         // TODO: check if order exists
 
+        if (currentOrder ==null){
+            System.out.println("Please create order first");
+            return;
+        }
+
         System.out.println("Item name:");
         String itemName = scanner.nextLine();
 
@@ -66,6 +71,11 @@ public class ConsoleMenu {
     private void viewOrder(){
         // TODO: check if order exists
 
+        if (currentOrder ==null){
+            System.out.println("Please create order first");
+            return;
+        }
+
         System.out.println("Customer: " + currentOrder.getCustomerName());
         System.out.println("Status: " +  currentOrder.getStatus());
         System.out.println("Items:");
@@ -79,6 +89,11 @@ public class ConsoleMenu {
 
     private void payOrder(){
         // TODO: check if order exists
+
+        if (currentOrder ==null){
+            System.out.println("Please create order first");
+            return;
+        }
 
         System.out.println("""
                 Select payment method:
@@ -105,18 +120,27 @@ public class ConsoleMenu {
 
         System.out.println("Card holder name:");
         String cardHolderName =  scanner.nextLine();
-
-        return PaymentMethodFactory.createCreditCardPayment(cardNumber,cardHolderName);
+        return null;
     }
 
     private  PaymentMethod createPaypalPayment(){
         // TODO
-        return null;
+
+        System.out.println("PayPal email:");
+        String email = scanner.nextLine();
+        return PaymentMethodFactory.createPaypalPayment(email);
     }
+
 
     private PaymentMethod createGiftCardPayment(){
         // TODO
-        return null;
+
+        System.out.println("Gift Card Code:");
+        String code = scanner.nextLine();
+
+        System.out.println("Gift Card balance:");
+        double balance = Double.parseDouble(scanner.nextLine());
+        return PaymentMethodFactory.createGiftCardPayment(code, balance);
     }
 
     private void printMenu(){
